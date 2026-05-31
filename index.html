@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="bill.css">
+<title> Bill Generator</title>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="invoice-header">
+        <div class="company">
+            <h1>PC ENTERPRISES</h1>
+            <p> Chittoor</p>
+        </div>
+
+        <div class="invoice-info">
+            <h2>TAX INVOICE</h2>
+            <p><b>Invoice No:</b> <span id="invoiceNo"></span></p>
+            <p><b>Date:</b> <span id="currentDate"></span></p>
+        </div>
+    </div>
+
+    <div class="form-grid">
+        <input type="text" placeholder="Customer Name">
+        <input type="text" placeholder="Phone Number">
+        <input type="text" placeholder="Customer Address">
+        <input type="text" placeholder="GST Number (Optional)">
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Qty</th>
+                <th>Price</th>
+                <th>Amount</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody id="tableBody"></tbody>
+    </table>
+
+    <button class="btn add-btn" onclick="addRow()">
+        + Add Product
+    </button>
+
+    <div class="summary">
+
+        <div class="summary-row">
+            <span>Subtotal</span>
+            <span>₹ <span id="subtotal">0.00</span></span>
+        </div>
+
+        <div class="summary-row">
+            <span>Discount (%)</span>
+            <input type="number" id="discount" value="0" style="width:80px">
+        </div>
+
+        <div class="summary-row">
+            <span>GST (18%)</span>
+            <span>₹ <span id="gst">0.00</span></span>
+        </div>
+
+        <hr><br>
+
+        <div class="summary-row total">
+            <span>Total</span>
+            <span>₹ <span id="grandTotal">0.00</span></span>
+        </div>
+
+    </div>
+
+    <div class="actions">
+        <button class="btn print-btn" onclick="window.print()">
+            Print
+        </button>
+    </div>
+
+</div>
+<footer class="footer">
+    © 2026 prabhu(PC). All Rights Reserved.
+</footer>
+<script src="bill.js"></script>
+</body>
+</html>
